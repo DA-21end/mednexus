@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: mednexus-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/med_db
+    username: ${DB_USER:med}
+    password: ${DB_PASSWORD:med_pass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-to-a-long-random-secret-of-at-least-32-chars}
+    expiration-minutes: 60
+  cors:
+    allowed-origins: http://localhost:5173
+  seed:
+    super-admin-username: superadmin
+    super-admin-password: ${SUPER_ADMIN_PASSWORD:Admin@12345}
+    super-admin-name: System Super Admin
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
